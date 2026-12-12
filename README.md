@@ -6,4 +6,4 @@ Nationwide roofing local-services website (static HTML, Cloudflare Pages).
 - Audit: `python3 tools/audit.py`
 - Progress: see `STATUS.md` and `RECORD_REGISTER.md`
 
-Cloudflare Pages: no build command, output directory `/`.
+Cloudflare Pages: no build command, output directory `dist`. Run `python3 tools/build.py` to regenerate `dist/` before committing.

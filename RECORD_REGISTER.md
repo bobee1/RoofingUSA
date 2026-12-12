@@ -4,7 +4,8 @@ Every build step, newest first. Status: ✅ done · 🔄 in progress · ⏭ plan
 
 | # | Date | Step | Status | Files / output | Notes |
 |---|------|------|--------|----------------|-------|
-| 10 | ⏭ | Build 3: service pages part 2 | ⏭ | /services/… | Flat roof, commercial, sub-services |
+| 11 | ⏭ | Build 3: service pages part 2 | ⏭ | /services/… | Flat roof, commercial, sub-services |
+| 10 | 2026-12-12 | Deploy prep: output moved to dist/ | ✅ | dist/, tools/build.py | Cloudflare Pages output dir = dist; tools and records no longer published |
 | 9 | 2026-12-12 | Build 2 audit + performance | ✅ | tools/audit.py, tools/audit_seo.py | 0 issues; FK 6–7; CLS 0; inlined CSS |
 | 8 | 2026-12-12 | Image review | ✅ | assets/img | 5 branded/off-topic photos replaced; SVG roof-layers diagram |
 | 7 | 2026-12-12 | Build 2: services hub + 6 service pages | ✅ | services/, services/*/ | Keyword map + competitor benchmark in STATUS.md |

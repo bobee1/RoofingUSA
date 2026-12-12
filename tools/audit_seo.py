@@ -7,7 +7,7 @@ def _syl(w):
 def fk(t):
     sents=max(1,len(re.findall(r'[.!?]+(\s|$)',t))); words=re.findall(r"[A-Za-z']+",t)
     return 0.39*len(words)/sents+11.8*sum(_syl(w) for w in words)/max(1,len(words))-15.59
-ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'dist'))
 KW = {'/services/roof-repair/': 'roof repair', '/services/roof-replacement/': 'roof replacement',
       '/services/storm-damage-roof-repair/': 'storm damage roof repair', '/services/emergency-roof-repair/': 'emergency roof repair',
       '/services/roof-inspection/': 'roof inspection', '/services/metal-roofing/': 'metal roofing', '/services/': 'roofing services', '/': 'roofing company'}

@@ -6,7 +6,8 @@ from imgs import img, MISSING
 import build_home, build_services
 from services_data import ORDER
 
-ROOT = os.path.join(os.path.dirname(__file__), "..")
+SRC = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+ROOT = os.path.join(SRC, "dist")
 PAGES = []  # (path, priority)
 
 
@@ -198,7 +199,18 @@ ACCESS = f"""
 """
 
 
+def prepare():
+    import shutil
+    if os.path.exists(ROOT):
+        shutil.rmtree(ROOT)
+    os.makedirs(ROOT)
+    shutil.copytree(os.path.join(SRC, "assets"), os.path.join(ROOT, "assets"))
+    for f in ("favicon.svg", "favicon.ico", "site.webmanifest", "_headers", "_redirects"):
+        shutil.copy(os.path.join(SRC, f), os.path.join(ROOT, f))
+
+
 def build():
+    prepare()
     write("/", build_home.build(), 1.0)
     write("/services/", build_services.hub(), 0.9)
     for k in ORDER:
