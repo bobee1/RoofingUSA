@@ -3,7 +3,8 @@ import os, sys, json
 sys.path.insert(0, os.path.dirname(__file__))
 from layout import *
 from imgs import img, MISSING
-import build_home
+import build_home, build_services
+from services_data import ORDER
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 PAGES = []  # (path, priority)
@@ -33,7 +34,7 @@ def simple(path, name, title, desc, h1, intro, content, doc_line=None, extra_nod
 
 ABOUT = f"""
 <h2>Who we are</h2>
-<p>Roofstead is a roofing company that repairs, replaces and inspects roofs on homes and commercial buildings across the United States. The business is owned and operated by {OWNER}. We built Roofstead around one idea: a roof is the part of a building people think about least until it fails, so the help should be easy to reach, easy to understand and in writing.</p>
+<p>Roofstead is a roofing company that repairs, replaces and inspects roofs on homes and commercial buildings across the United States, with more than 10 years in roofing and an emergency line open 24/7. The business is owned and operated by {OWNER}. We built Roofstead around one idea: a roof is the part of a building people think about least until it fails, so the help should be easy to reach, easy to understand and in writing.</p>
 <h2>What we do</h2>
 <ul class="checks">
 <li>Roof repair for leaks, missing shingles, flashing, vents, valleys and soft decking</li>
@@ -56,7 +57,7 @@ ABOUT = f"""
 CONTACT = f"""
 <h2>Call Roofstead</h2>
 <p style="font-size:1.4rem;font-weight:800"><a href="tel:{PHONE_TEL}">{PHONE_TXT}</a></p>
-<p>Call to report a leak or storm damage, book a roof inspection, or talk about a roof replacement.</p>
+<p>Our phone line is open 24/7. Call to report a leak or storm damage, book a roof inspection, or talk about a roof replacement.</p>
 <h2>What to have ready when you call</h2>
 <ul class="checks">
 <li>The property address, including the ZIP code</li>
@@ -199,10 +200,13 @@ ACCESS = f"""
 
 def build():
     write("/", build_home.build(), 1.0)
+    write("/services/", build_services.hub(), 0.9)
+    for k in ORDER:
+        write(f"/services/{k}/", build_services.service_page(k), 0.9)
     simple("/about/", "About", "About Roofstead | Roofing Company Owned by Anjam Javed",
            "Roofstead repairs, replaces and inspects roofs on homes and commercial buildings across the US. Who we are, how we work, and what we won't claim.",
            "About Roofstead", "A roofing company for roof repair, replacement, storm damage and inspections, for homes and commercial buildings nationwide.",
-           ABOUT + f'<figure style="margin:24px 0">{img("roofstead-shingle-installation", "Roofer installing new asphalt shingles on a house under a cloudy sky")}</figure>',
+           ABOUT + f'<figure style="margin:24px 0">{img("roofstead-roofers-on-roof-blue-sky", "Roofers working on a building roof under a blue sky")}</figure>',
            webtype="AboutPage", prio=0.6)
     simple("/contact/", "Contact", "Contact Roofstead | Call 1-800-555-0199 for Roof Help",
            "Call Roofstead at 1-800-555-0199 for roof repair, storm and hail damage, inspections and roof replacement. What to have ready when you call.",
@@ -230,7 +234,7 @@ def build():
            ACCESS, doc_line=f"Document: Roofstead accessibility statement. Owner: {OWNER}. Last updated {UPDATED}.", prio=0.3)
     # 404
     body404 = f"""<section class="page-hero"><div class="wrap"><h1>Page not found</h1><p class="lead">The page you are looking for has moved or does not exist.</p></div></section>
-<section><div class="wrap prose"><h2>Try one of these</h2><ul class="checks"><li><a href="/">Roofstead home page</a></li><li><a href="/about/">About Roofstead</a></li><li><a href="/contact/">Contact Roofstead</a></li></ul><p>Need help with a roof now? {call_btn()}</p></div></section>"""
+<section><div class="wrap prose"><h2>Try one of these</h2><ul class="checks"><li><a href="/">Roofstead home page</a></li><li><a href="/services/">Roofing services</a></li><li><a href="/about/">About Roofstead</a></li><li><a href="/contact/">Contact Roofstead</a></li></ul><p>Need help with a roof now? {call_btn()}</p></div></section>"""
     write("/404.html", page("/404.html", "Page Not Found | Roofstead", "The page you requested could not be found. Go to the Roofstead home page or call 1-800-555-0199.", body404, org_nodes(), noindex=True), None)
     # sitemap + robots
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(

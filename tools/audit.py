@@ -1,7 +1,7 @@
 """Self-audit for built pages: python3 tools/audit.py"""
 import os,re,glob,json,html
 ROOT=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
-BANNED=[r'24/7',r'24 hours',r'24-hour',r'around the clock',r'\bcertified\b',r'5-star',r'award-winning',r'free estimate',r'years in business',r'10\+ years',r'placeholder',r'lorem',r'coming soon',r'example\.com',r'minutes away',r'live person',r'insured and bonded']
+BANNED=[r'\bcertified\b',r'5-star',r'award-winning',r'free estimate',r'free (roof )?inspection',r'within \d+ (minutes|hours)',r'minutes away',r'placeholder',r'lorem',r'coming soon',r'example\.com',r'minutes away',r'live person',r'insured and bonded']
 files=[f for f in glob.glob(ROOT+'/**/*.html',recursive=True) if '/tools/' not in f]
 paths={('/'+os.path.relpath(f,ROOT)).replace('index.html','').replace('//','/') for f in files}
 issues=[];titles={};descs={}

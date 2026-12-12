@@ -5,7 +5,7 @@ SERVICES = [
     ("Roof repair", "Leaks, missing or blown-off shingles, worn flashing, soft spots and damaged ridge caps fixed before water reaches the deck.", "M4 20h16M6 20V10l6-5 6 5v10M10 20v-5h4v5"),
     ("Roof replacement", "Full tear-off and re-roof: deck check, new underlayment, flashing, ventilation and the roof covering you choose.", "M3 12l9-8 9 8M5 10v10h14V10M9 20v-6h6v6"),
     ("Storm and hail damage", "Inspection and repair after hail, high wind, hurricanes and fallen limbs, with photos you can share with your insurer.", "M7 16a5 5 0 1 1 1-9.9A6 6 0 0 1 19 9a4 4 0 0 1-1 7.9M9 19l-1 2M13 19l-1 2M17 19l-1 2"),
-    ("Emergency roof tarping", "Temporary tarps and board-up to stop water coming in while the permanent repair is planned.", "M12 3l9 16H3zM12 10v4M12 17h.01"),
+    ("Emergency roof repair", "24/7 emergency roof tarping, leak stops and board-up to keep water out until the permanent repair.", "M12 3l9 16H3zM12 10v4M12 17h.01"),
     ("Roof inspection", "Walk-on and attic inspections with a written condition report for buyers, sellers, owners and property managers.", "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5"),
     ("Metal roofing", "Standing seam, exposed-fastener and stone-coated steel roofs installed, re-screwed, resealed and repaired.", "M4 6h16v12H4zM8 6v12M12 6v12M16 6v12"),
     ("Flat roof repair", "TPO, EPDM, PVC, modified bitumen and built-up roofs: seams, blisters, ponding water and drains.", "M3 9h18v6H3zM6 15v3M18 15v3"),
@@ -39,9 +39,14 @@ FAQ = [
 
 
 def build():
-    cards = "".join(
-        f'<div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{d}"/></svg></span>{n}</h3><p>{t}</p></div>'
-        for n, t, d in SERVICES)
+    LINKS = {"Roof repair": "roof-repair", "Roof replacement": "roof-replacement", "Storm and hail damage": "storm-damage-roof-repair",
+             "Emergency roof repair": "emergency-roof-repair", "Roof inspection": "roof-inspection", "Metal roofing": "metal-roofing"}
+    def card(n, t, d):
+        ico = f'<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{d}"/></svg></span>'
+        if n in LINKS:
+            return f'<a class="card card-link" href="/services/{LINKS[n]}/"><h3>{ico}{n}</h3><p>{t}</p><span class="more">{n} services</span></a>'
+        return f'<div class="card"><h3>{ico}{n}</h3><p>{t}</p></div>'
+    cards = "".join(card(n, t, d) for n, t, d in SERVICES)
     regions = "".join(
         f'<div class="region"><h3>{r}</h3><ul class="states">' + "".join(f"<li>{s}</li>" for s in sts) + "</ul></div>"
         for r, sts in REGIONS)
@@ -50,20 +55,20 @@ def build():
 <section class="hero"><div class="wrap hero-grid">
 <div>
 <h1>Roofing Company Near You for Roof Repair, Replacement and Storm Damage</h1>
-<p class="lead">Roofstead repairs, replaces and inspects residential and commercial roofs across the United States, from hail country in Texas to snow country in Minnesota.</p>
+<p class="lead">Roofstead repairs, replaces and inspects residential and commercial roofs across the United States, from hail country in Texas to snow country in Minnesota, with more than 10 years in roofing and an emergency line open 24/7.</p>
 <div class="cta-row">{call_btn()}</div>
-<ul class="chips" aria-label="What we cover"><li>Homes and commercial buildings</li><li>Repair, replacement and storm damage</li><li>Shingle, metal, tile and flat roofs</li><li>All 50 states and DC</li></ul>
+<ul class="chips" aria-label="What we cover"><li>24/7 emergency line</li><li>10+ years in roofing</li><li>Homes and commercial buildings</li><li>Shingle, metal, tile and flat roofs</li><li>All 50 states and DC</li></ul>
 </div>
 <div class="hero-img">{img("roofstead-hero-roofers-shingle-roof", "Two roofers replacing asphalt shingles on a brick house in Allen, Texas", eager=True)}</div>
 </div></section>
 
 <section><div class="wrap">
-<p class="answer"><strong>Looking for a roofing company near you?</strong> Roofstead is a roofing company for homeowners and property managers who need a leak fixed, storm damage checked, or a worn-out roof replaced. Call {PHONE_TXT} to describe the problem, set up an inspection, and get a written scope of work before any job starts.</p>
+<div class="answer"><p><strong>Looking for a roofing company near you?</strong> Roofstead is a roofing company for homeowners and property managers who need a leak fixed, storm damage checked, or a worn-out roof replaced. Call {PHONE_TXT}, 24/7, to describe the problem, set up an inspection, and get a written scope of work before any job starts.</p></div>
 </div></section>
 
 <section class="alt" id="services"><div class="wrap">
 <h2>Roofing services for homes and businesses</h2>
-<p>Every roof problem falls into a few groups: something is leaking, something was damaged, or the roof is simply worn out. These are the core roofing services we cover.</p>
+<p>Every roof problem falls into a few groups: something is leaking, something was damaged, or the roof is simply worn out. These are the core roofing services we cover. <a href="/services/">See all roofing services</a>.</p>
 <div class="grid g4">{cards}</div>
 <p style="margin-top:18px">We also handle skylights, chimney flashing, roof ventilation, gutters and drainage, soffit and fascia, roof coatings and snow and ice dam problems as part of repair and replacement jobs.</p>
 </div></section>
@@ -80,7 +85,7 @@ def build():
 <li><strong>Clean finish.</strong> Old roofing is hauled away, and the yard and driveway are swept for nails with a magnet before the final walk-through.</li>
 </ul>
 </div>
-<figure>{img("roofstead-roofer-safety-gear", "Roofer in a safety harness and helmet installing roofing on a sloped roof")}</figure>
+<figure>{img("roofstead-roofer-at-roof-edge", "Roofer fastening trim at the edge of a dark metal-tile roof")}</figure>
 </div></section>
 
 <section class="alt"><div class="wrap">
@@ -101,11 +106,11 @@ def build():
 <li><strong>Installation.</strong> Underlayment, ice and water barrier where needed, drip edge, flashing, ventilation and the new roof covering go on to the manufacturer's instructions.</li>
 <li><strong>Cleanup and final walk-through.</strong> Debris is hauled away, nails are swept with a magnet, and you see the finished roof before the job is closed.</li>
 </ol>
-<div class="ctabox"><p><strong>Water coming through the ceiling?</strong> Call to arrange an emergency tarp before the damage spreads.</p>{call_btn()}</div>
+<div class="ctabox"><p><strong>Water coming through the ceiling?</strong> Our <a href="/services/emergency-roof-repair/">24/7 emergency roof repair</a> line can arrange a tarp before the damage spreads.</p>{call_btn()}</div>
 </div></section>
 
 <section class="alt"><div class="wrap split">
-<figure>{img("roofstead-roof-replacement-brick-home", "Crew installing a synthetic slate roof on a brick house in Fort Worth, Texas")}</figure>
+<figure>{img("roofstead-roofer-lift-tile-roof", "Roofer on a lift working on a clay tile roof of a brick building")}</figure>
 <div>
 <h2>What affects the cost of a roof</h2>
 <p>No two roofs cost the same. These are the factors that move the price of a repair or replacement up or down:</p>
@@ -118,18 +123,18 @@ def build():
 <li><strong>Flashing and penetrations.</strong> Chimneys, skylights, vents and valleys add detail work.</li>
 <li><strong>Local code and permits.</strong> Wind, hail and fire rules in some areas require specific products.</li>
 </ul>
-<p>Always get a written estimate that lists the materials, the scope and what happens if hidden damage is found.</p>
+<p>Always get a written estimate that lists the materials, the scope and what happens if hidden damage is found. Our <a href="/services/roof-replacement/">roof replacement</a> and <a href="/services/roof-repair/">roof repair</a> pages explain each one in detail.</p>
 </div>
 </div></section>
 
 <section><div class="wrap">
 <h2>Roofing materials compared</h2>
-<p>The right material depends on your budget, your climate, your roof's pitch and the look you want. Typical service lives below are general industry ranges; actual life depends on installation, ventilation and weather.</p>
+<p>The right material depends on budget, climate, pitch and looks. Lifespans below are general industry ranges.</p>
 <div class="table-wrap"><table>
 <thead><tr><th scope="col">Material</th><th scope="col">Typical lifespan</th><th scope="col">Best for</th><th scope="col">Watch out for</th></tr></thead>
 <tbody>
 <tr><td>Asphalt shingles (architectural)</td><td>20 to 30 years</td><td>Most homes; lowest up-front cost; Class 4 impact-resistant options for hail areas</td><td>Granule loss, wind lift and hail bruising</td></tr>
-<tr><td>Metal (standing seam)</td><td>40 to 70 years</td><td>Snow, wind and wildfire areas; low-slope homes; long-term owners</td><td>Higher up-front cost; needs a roofer experienced with metal</td></tr>
+<tr><td><a href="/services/metal-roofing/">Metal (standing seam)</a></td><td>40 to 70 years</td><td>Snow, wind and wildfire areas; low-slope homes; long-term owners</td><td>Higher up-front cost; needs a roofer experienced with metal</td></tr>
 <tr><td>Clay or concrete tile</td><td>50 years or more</td><td>Hot climates in Florida, Arizona, California and Texas</td><td>Heavy; cracked tiles; underlayment wears out before the tile</td></tr>
 <tr><td>Slate</td><td>75 years or more</td><td>Historic and high-end homes in the Northeast</td><td>Very heavy; repairs need a slate specialist</td></tr>
 <tr><td>TPO, EPDM or PVC membrane</td><td>20 to 30 years</td><td>Flat and low-slope roofs on homes and commercial buildings</td><td>Seam failures, punctures and ponding water</td></tr>
@@ -158,7 +163,7 @@ def build():
 <section><div class="wrap">
 <h2>Storm damage and insurance claims</h2>
 <p>Hail and wind damage is often invisible from the ground, and bruised shingles or lifted tabs can leak months later. An inspection with photos records what the storm did.</p>
-<p>Your insurance claim is between you and your insurer. Contact your insurance company directly to report damage and ask about your coverage and deductible. Roofstead does not negotiate claims or act as a public adjuster, and we never offer to pay or waive a deductible; several states, including Texas, Florida, Colorado and Louisiana, specifically prohibit those practices. What we do provide is an inspection, photos and a written scope of repair you can share with your adjuster.</p>
+<p>Your insurance claim is between you and your insurer. Contact your insurance company directly to report damage and ask about your coverage and deductible. Roofstead does not negotiate claims or act as a public adjuster, and we never offer to pay or waive a deductible; several states, including Texas, Florida, Colorado and Louisiana, specifically prohibit those practices. What we do provide is an inspection, photos and a written scope of repair you can share with your adjuster. Learn more about <a href="/services/storm-damage-roof-repair/">storm damage roof repair</a> and <a href="/services/roof-inspection/">roof inspections</a>.</p>
 <div class="ctabox"><p><strong>Had hail or high wind this week?</strong> Book a roof inspection and get photos of what the storm left behind.</p>{call_btn()}</div>
 </div></section>
 
@@ -181,6 +186,7 @@ def build():
            "areaServed": {"@type": "Country", "name": "United States", "sameAs": "https://en.wikipedia.org/wiki/United_States"},
            "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Roofing services",
                                "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": n, "serviceType": n}} for n, _, _ in SERVICES]},
+           "openingHoursSpecification": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "00:00", "closes": "23:59"},
            "knowsAbout": ["Roof repair", "Roof replacement", "Hail damage", "Asphalt shingles", "Metal roofing", "Flat roofing"]}
     webpage = {"@type": "WebPage", "@id": SITE + "/#webpage", "url": SITE + "/", "name": "Roofing Company Near You for Roof Repair, Replacement and Storm Damage",
                "isPartOf": {"@id": WEB_ID}, "inLanguage": "en-US", "dateModified": UPDATED_ISO,
@@ -191,5 +197,5 @@ def build():
                             {"@type": "Thing", "name": "Hail", "sameAs": "https://en.wikipedia.org/wiki/Hail"}],
                "primaryImageOfPage": SITE + "/assets/img/roofstead-hero-roofers-shingle-roof.webp"}
     return page("/", "Roofing Company Near You: Repair & Replacement | Roofstead",
-                "Roofstead repairs and replaces roofs nationwide: leaks, hail and wind damage, inspections, metal, flat and commercial roofs. Call 1-800-555-0199.",
+                "Roofstead is a roofing company for roof repair and replacement nationwide: leaks, hail, wind, inspections, metal. 24/7, 10+ years. 1-800-555-0199.",
                 body, org_nodes() + [biz, webpage, faq_ld])

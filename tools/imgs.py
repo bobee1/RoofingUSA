@@ -13,3 +13,8 @@ def img(name, alt, eager=False):
     w, h = Image.open(path).size
     load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
     return f'<img src="/assets/img/{name}.webp" alt="{alt}" width="{w}" height="{h}" {load}>'
+
+
+import re as _re
+def fill(html):
+    return _re.sub(r"\{IMG:([^|]+)\|([^}]+)\}", lambda m: img(m.group(1), m.group(2)), html)
