@@ -11,3 +11,7 @@
   Cache-Control: public, max-age=600
 /
   Cache-Control: public, max-age=600
+https://roofstead.pages.dev/*
+  X-Robots-Tag: noindex, nofollow
+https://:branch.roofstead.pages.dev/*
+  X-Robots-Tag: noindex, nofollow

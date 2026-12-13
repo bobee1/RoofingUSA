@@ -4,7 +4,8 @@ Every build step, newest first. Status: ✅ done · 🔄 in progress · ⏭ plan
 
 | # | Date | Step | Status | Files / output | Notes |
 |---|------|------|--------|----------------|-------|
-| 11 | ⏭ | Build 3: service pages part 2 | ⏭ | /services/… | Flat roof, commercial, sub-services |
+| 12 | ⏭ | Build 3: service pages part 2 | ⏭ | /services/… | Flat roof, commercial, sub-services |
+| 11 | 2026-12-13 | Live on Cloudflare Pages; pages.dev set to noindex | ✅ | _headers | X-Robots-Tag: noindex, nofollow on roofstead.pages.dev and preview subdomains; roofstead.us unaffected |
 | 10 | 2026-12-12 | Deploy prep: output moved to dist/ | ✅ | dist/, tools/build.py | Cloudflare Pages output dir = dist; tools and records no longer published |
 | 9 | 2026-12-12 | Build 2 audit + performance | ✅ | tools/audit.py, tools/audit_seo.py | 0 issues; FK 6–7; CLS 0; inlined CSS |
 | 8 | 2026-12-12 | Image review | ✅ | assets/img | 5 branded/off-topic photos replaced; SVG roof-layers diagram |
