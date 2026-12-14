@@ -128,7 +128,7 @@ PRIVACY = f"""
 <ul class="checks">
 <li><strong>Phone calls.</strong> When you call, we receive your phone number, the time and length of the call, and the details you share, such as your name, property address and the roof problem.</li>
 <li><strong>Call recordings.</strong> Calls may be recorded for quality, training and to keep an accurate record of your request. You will be told at the start of a recorded call.</li>
-<li><strong>Website usage.</strong> We use privacy-focused analytics to count visits and see which pages are used. This data is collected in aggregate and is not used to identify you personally.</li>
+<li><strong>Website usage.</strong> We use Google Analytics to understand how visitors use the website, such as which pages are viewed, how long visits last, the type of device and browser, approximate location (city or region) and how visitors found us. Google Analytics uses cookies and similar technologies, and we record when a phone number on the site is tapped. We do not use this data to identify you personally.</li>
 <li><strong>Technical data.</strong> Our hosting provider processes IP addresses and browser details to deliver pages and protect the site from abuse.</li>
 </ul>
 <h2>How we use information</h2>
@@ -139,6 +139,8 @@ PRIVACY = f"""
 <li>To meet legal, tax and accounting obligations</li>
 </ul>
 <p>We do not sell your personal information, and we do not share it for cross-context behavioral advertising.</p>
+<h2>Analytics and cookies</h2>
+<p>Google Analytics is provided by Google LLC. Google processes this data under its own privacy policy, available at <a href="https://policies.google.com/privacy" rel="nofollow noopener" target="_blank">policies.google.com/privacy</a>, and explains how it uses data from sites that use its services at <a href="https://policies.google.com/technologies/partner-sites" rel="nofollow noopener" target="_blank">policies.google.com/technologies/partner-sites</a>. You can block analytics cookies in your browser settings, or install the <a href="https://tools.google.com/dlpage/gaoptout" rel="nofollow noopener" target="_blank">Google Analytics opt-out browser add-on</a>. The site works the same with analytics blocked. We do not use advertising or remarketing cookies.</p>
 <h2>Call recording and consent</h2>
 <p>Federal law allows a call to be recorded with the consent of one party. Several states, including California, Florida, Illinois, Maryland, Massachusetts, Montana, New Hampshire, Pennsylvania and Washington, require the consent of everyone on the call. We give notice at the start of any recorded call so that every caller can consent or choose to end the call.</p>
 <h2>Calls and text messages</h2>

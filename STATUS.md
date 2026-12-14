@@ -39,6 +39,8 @@ Home, about, contact, editorial policy, disclaimer, privacy, terms, accessibilit
 - Register roofstead.us at Spaceship.
 
 ## Deployment (live 2026-12-13)
+- Google Search Console and Bing Webmaster Tools verified; sitemap submitted, 15 pages discovered (2026-12-14).
+- Google Analytics 4: Measurement ID G-W2NPT9C42G on every page (external `assets/js/ga.js`, no inline script). Custom event `phone_call_click` fires on every tel: link tap; mark it as a key event in GA4 to track calls.
 - Live at https://roofstead.us (Cloudflare Pages project `roofstead`, staging URL https://roofstead.pages.dev).
 - roofstead.pages.dev and preview deployments send `X-Robots-Tag: noindex, nofollow` via `_headers` so they do not compete with roofstead.us.
 

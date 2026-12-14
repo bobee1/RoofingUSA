@@ -7,8 +7,8 @@ BRAND = "Roofstead"
 PHONE_TEL = "+18005550199"
 PHONE_TXT = "1-800-555-0199"
 OWNER = "Anjam Javed"
-UPDATED = "December 12, 2026"
-UPDATED_ISO = "2026-12-12"
+UPDATED = "December 14, 2026"
+UPDATED_ISO = "2026-12-14"
 
 ICON_PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>'
 LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#1d2b36"/><path d="M6 22 20 10l14 12" fill="none" stroke="#d9874f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 20v11h18V20" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><path d="M17 31v-6h6v6" fill="none" stroke="#fff" stroke-width="2.2"/></svg>'
@@ -72,6 +72,8 @@ def page(path, title, desc, body, schema_nodes, og_image="/assets/img/roofstead-
 <meta name="theme-color" content="#1d2b36">
 <meta property="og:type" content="website"><meta property="og:site_name" content="{BRAND}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}{og_image}"><meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{desc}"><meta name="twitter:image" content="{SITE}{og_image}">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W2NPT9C42G"></script>
+<script src="/assets/js/ga.js"></script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <style>{_CSS}</style>
 <script type="application/ld+json">{json.dumps(graph, separators=(",", ":"), ensure_ascii=False)}</script>
